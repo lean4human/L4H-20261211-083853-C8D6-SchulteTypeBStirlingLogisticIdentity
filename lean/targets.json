@@ -24,6 +24,30 @@
           "value": "该公式把第二类 B 型斯特林三角形的加权行和与逻辑斯蒂级数的系数联系起来，并确定每个下标处加倍后系数的既约分母。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum includes the zero column and the diagonal. The reduced zero coefficient has denominator one. The pinned declaration handles index zero, positive even indices and odd indices.",
+        "correspondence": {
+          "conclusion": "The finite weighted sum equals the doubled logistic coefficient, which equals the prescribed quotient. The two reduced-pair equalities are explicit.",
+          "correspondence": "The finite sum uses the canonical rational inclusion into the complex numbers. The quotient equality and the reduced pair are rational obligations.",
+          "definitions": "The formal reciprocal, factorial scaling, second-kind type B triangle, odd double factorial weights and highest power of two have corresponding frozen definitions.",
+          "hypotheses": "The coefficient identities apply to a rational formal series satisfying the inverse equation, at every natural index. The target also requires that this series exist uniquely.",
+          "reviewer": "site-review-rVA5bC52DkEYwr4E7GKQO0dvT724zjpG4bWMMde9ZL8",
+          "scope": "The original problem is the dated OEIS conjecture. The formal inverse and reduced-pair equalities make the fixed formal scope explicit. The fixed proof covers every such obligation.",
+          "source_statement": "The final conjecture in the OEIS formula field gives both equalities at all nonnegative indices. The sequence name supplies the numerator convention."
+        },
+        "dependencies": "The original source points to the Stirling triangle, the odd double factorial and the highest-power sequence. The target defines the triangle by recurrence, and the fixed upstream proof uses the corresponding Newton coefficients.",
+        "domains": "The row and column indices are natural numbers. The series and extracted coefficients are rational, and the finite sum is compared in the complex numbers.",
+        "evidence": {
+          "audit_sha256": "415ff7cdfe2914fa4bef3b09bc426b44bcdc4b81f81622eb16cdbec1e1d2fce8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9733d05eb100a1fd68f48c649ba6cc4327e93181368e221321264fb9b4e36a72"
+        },
+        "nonvacuity": "The inverse factor has constant coefficient two and is invertible over the rationals. Each summand denominator and prescribed power of two is positive.",
+        "preparer": "site-publication-e8250f01ddaf72880117b2aacff04a3547c634d9",
+        "reviewer": "site-review-rVA5bC52DkEYwr4E7GKQO0dvT724zjpG4bWMMde9ZL8",
+        "source_sha256": "ef2e3428ca3e803e9a8c3293df47a94003173cb70bc4b9a505c9e6232acd8b30",
+        "target_digest": "1cb569cc9060534f2a1657e95e51fd37cbae6ef0d757c474489193e6a817e767"
+      },
       "source": {
         "authors": [
           "Werner Schulte"
@@ -34,7 +58,7 @@
         "revision": "e8250f01ddaf72880117b2aacff04a3547c634d9",
         "sha256": "ef2e3428ca3e803e9a8c3293df47a94003173cb70bc4b9a505c9e6232acd8b30"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1cb569cc9060534f2a1657e95e51fd37cbae6ef0d757c474489193e6a817e767"
     }
   }
