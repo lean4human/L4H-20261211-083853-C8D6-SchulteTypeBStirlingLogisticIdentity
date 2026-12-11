@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-083853-C8D6-SchulteTypeBStirlingLogisticIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that there is a unique series $L\\in\\mathbb Q[[x]]$ with $(1+\\exp(-x))L=1$. For this series and each integer $n\\ge 0$, put\n$$\nr_n=n![x^n](2L),\\qquad a_n=\\operatorname{num}\\bigl(n![x^n]L\\bigr),\\qquad q_n=2^{v_2(n+1)}.\n$$\nSchulte's conjecture asks whether the following chain of equalities holds for every $n\\ge 0$.\n$$\n\\sum_{k=0}^{n}\\frac{(-1)^k d_k\\,T(n,k)}{k+1}=r_n=\\frac{a_n}{q_n}.\n$$\nThe fixed formalization also records the reduced pair of the doubled coefficient, namely $\\operatorname{num}(r_n)=a_n$ and $\\operatorname{den}(r_n)=q_n$. The finite-sum equality in the Lean target uses the canonical inclusion of $\\mathbb Q$ into $\\mathbb C$.",
+          "title": "Schulte's type B Stirling identity for logistic coefficients",
+          "value": "The formula identifies a weighted sum of a type B Stirling row with a logistic coefficient. The rational normalization gives the exact reduced denominator at every index."
+        },
+        "zh": {
+          "statement": "证明存在唯一的形式幂级数 $L\\in\\mathbb Q[[x]]$ 满足 $(1+\\exp(-x))L=1$。对该级数及每个整数 $n\\ge 0$，记\n$$\nr_n=n![x^n](2L),\\qquad a_n=\\operatorname{num}\\bigl(n![x^n]L\\bigr),\\qquad q_n=2^{v_2(n+1)}.\n$$\nSchulte 猜想下列等式对每个 $n\\ge 0$ 成立。\n$$\n\\sum_{k=0}^{n}\\frac{(-1)^k d_k\\,T(n,k)}{k+1}=r_n=\\frac{a_n}{q_n}.\n$$\n固定的形式化还明确给出加倍后系数的既约分子和分母，即 $\\operatorname{num}(r_n)=a_n$ 且 $\\operatorname{den}(r_n)=q_n$。Lean 目标中的有限和等式使用从 $\\mathbb Q$ 到 $\\mathbb C$ 的自然嵌入。",
+          "title": "Schulte 关于逻辑斯蒂系数的 B 型斯特林恒等式",
+          "value": "该公式把第二类 B 型斯特林三角形的加权行和与逻辑斯蒂级数的系数联系起来，并确定每个下标处加倍后系数的既约分母。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Werner Schulte"
+        ],
+        "locator": "OEIS A198631, FORMULA field, the conjecture dated February 16, 2024, together with the sequence name.",
+        "path": "README.md",
+        "prior_credit": "Wolfdieter Lang created the sequence entry and gave an ordinary Stirling number formula. Peter Luschny supplied the standalone definition in the sequence name. Werner Schulte proposed the type B sum and its rational normalization. Trureturing gives a formal proof of both equalities and the reduced numerator and denominator of the doubled coefficient.",
+        "revision": "e8250f01ddaf72880117b2aacff04a3547c634d9",
+        "sha256": "ef2e3428ca3e803e9a8c3293df47a94003173cb70bc4b9a505c9e6232acd8b30"
+      },
+      "state": "preparing",
+      "target_digest": "1cb569cc9060534f2a1657e95e51fd37cbae6ef0d757c474489193e6a817e767"
+    }
+  }
 }
