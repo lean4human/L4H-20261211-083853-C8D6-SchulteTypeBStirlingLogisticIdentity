@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At degree zero the left factor has constant coefficient two, so the constant coefficient of the inverse series is one half.",
+      "clause": "logistic-series",
+      "conclusion": "Unique existence followed by the universal implication gives the coefficient obligations for the uniquely specified rational formal series.",
+      "definitions": "The witness predicate multiplies by one plus the formal exponential rescaled by negative one, which places a negative sign on the argument of the exponential.",
+      "dependencies": "This clause uses the rational formal series ring, its formal exponential and coefficient rescaling.",
+      "hypotheses": "The defining inverse equation is the sole condition on the series in the universal statement. No coefficient regularity or analytic convergence is assumed.",
+      "nonvacuity": "The left factor is a unit because its rational constant coefficient is nonzero. The formal inverse supplies a witness.",
+      "quantifiers": "The target requires exactly one witness in the rational formal power series ring, then states the coefficient identities for every witness and every natural index.",
+      "scope_and_credit": "The sequence name gives the reciprocal expression. The fixed formalization makes the existence and uniqueness of that reciprocal explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the factorial is one. The doubled moment and the prescribed denominator parameter are both one.",
+      "clause": "coefficient-normalization",
+      "conclusion": "The three Lean local definitions are respectively the doubled moment, the signed numerator of the undoubled moment and the specified power of two.",
+      "definitions": "The first two quantities both use factorial scaling. The signed numerator uses the undoubled moment, and the natural denominator parameter is a power of two.",
+      "dependencies": "The definitions use formal coefficient extraction, natural factorial, the signed rational numerator and the natural valuation at two.",
+      "hypotheses": "The series is a rational formal series satisfying the inverse equation, and the valuation argument is the positive successor of the index.",
+      "nonvacuity": "The coefficients and factorial are defined at each natural index and every prescribed power of two is positive.",
+      "quantifiers": "The three coefficient and normalization definitions apply to every natural index and to each series satisfying the inverse equation.",
+      "scope_and_credit": "The sequence name supplies the undoubled numerator convention. Schulte specifies the doubled coefficient and the successor argument of the highest-power sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product at column zero gives one and the first positive column weight is also one.",
+      "clause": "odd-double-factorial",
+      "conclusion": "The two Lean branches give the weight before applying the alternating sign and the column-dependent divisor.",
+      "definitions": "The double factorial at twice the predecessor plus one multiplies all positive odd factors through that endpoint.",
+      "dependencies": "The target uses the natural double factorial and casts the resulting natural weight to the complex numbers.",
+      "hypotheses": "Every positive column index is allowed, and the argument of the double factorial in this branch is odd.",
+      "nonvacuity": "The zero-column weight is explicitly available and the double factorial is defined for every positive branch.",
+      "quantifiers": "Each natural column index receives a weight, and the positive column indices are written as successors.",
+      "scope_and_credit": "The odd double factorial is the weight sequence cited by Schulte as OEIS A001147.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero column is constantly one and row zero is zero at positive columns. Induction then gives zero above the diagonal.",
+      "clause": "type-b-triangle",
+      "conclusion": "The initial row and recurrence specify the second-kind type B triangle, with vanishing entries at every column above its row index.",
+      "definitions": "An entry uses the preceding column with coefficient one and the same column with coefficient twice the column index plus one.",
+      "dependencies": "The target defines a local natural recurrence. The solution wrapper relates those entries to the upstream complex connection coefficients at parameters one and two.",
+      "hypotheses": "The manuscript uses zero at the negative-one column. The zero-column equation in Lean implements precisely that convention.",
+      "nonvacuity": "The recursion decreases the row index and supplies an entry for each term in every finite sum.",
+      "quantifiers": "The recurrence determines entries at all natural row and column indices, with separate branches at zero.",
+      "scope_and_credit": "OEIS A039755 supplies the triangle identified by the original conjecture. The column generating function is contextual literature.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At row zero the exclusive upper bound of one gives the single zero-column term, with both weight and divisor equal to one.",
+      "clause": "weighted-row-sum",
+      "conclusion": "The first equality identifies the complex weighted finite sum with the canonical complex image of the rational doubled coefficient.",
+      "definitions": "The summand multiplies the odd double factorial, the type B entry and the column sign, then divides by the column index plus one.",
+      "dependencies": "The finite range has upper bound equal to the successor of the row index. The terms and the rational moment use the canonical casts into the complex numbers.",
+      "hypotheses": "The series satisfies the inverse equation. Each summand denominator is the complex cast of a positive integer and cannot vanish.",
+      "nonvacuity": "A finite sum and a coefficient of the unique inverse series are available at every natural index.",
+      "quantifiers": "The row index is universal, and column indices run from zero through the row index with both endpoints included.",
+      "scope_and_credit": "The weighted sum is Schulte’s first equality in the dated OEIS formula. The pinned upstream theorem proves it in the stated direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient is one at index zero. At positive even indices the dossier gives zero numerator and denominator parameter one.",
+      "clause": "rational-quotient",
+      "conclusion": "The doubled rational moment equals the quotient of the prescribed integers after both are cast to the rational numbers.",
+      "definitions": "The quotient uses the signed numerator of the undoubled moment and the largest power of two dividing the successor of the index.",
+      "dependencies": "The equality uses rational division, canonical integer and natural casts, and the three preceding normalization definitions.",
+      "hypotheses": "The witness satisfies the same inverse predicate as in the finite-sum equality. The denominator is always positive.",
+      "nonvacuity": "Every natural index is covered, with a nonzero quotient denominator and a well-defined rational numerator.",
+      "quantifiers": "The quotient identity applies to every natural index, including zero and both parities of positive index.",
+      "scope_and_credit": "The rational normalization is the second equality in the original OEIS conjecture, with the numerator convention taken from the sequence name.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed normalization has reduced pair one over one at index zero and zero over one at positive even indices.",
+      "clause": "reduced-pair",
+      "conclusion": "The fixed proposition requires the two reduced-pair equalities explicitly as well as equality of rational values.",
+      "definitions": "The rational projections give the signed numerator and positive denominator of the doubled moment in lowest terms.",
+      "dependencies": "The clause uses the two rational projections. The pinned normalization covers index zero, positive even indices and odd indices.",
+      "hypotheses": "Both projections are asserted under the same inverse series condition. The denominator parameter is a positive power of two.",
+      "nonvacuity": "Both normalized rational projections are defined at every index, including indices where the coefficient vanishes.",
+      "quantifiers": "The reduced numerator and denominator equalities are both universal over natural indices of the same inverse series.",
+      "scope_and_credit": "Schulte’s original line gives the quotient. The dossier and fixed theorem separately make the reduced-pair obligations explicit for those same coefficients.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9733d05eb100a1fd68f48c649ba6cc4327e93181368e221321264fb9b4e36a72",
+  "repository": "lean4human/L4H-20261211-083853-C8D6-SchulteTypeBStirlingLogisticIdentity",
+  "reviewer_operation": "site-review-rVA5bC52DkEYwr4E7GKQO0dvT724zjpG4bWMMde9ZL8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Together the OEIS sequence name and dated formula specify the logistic reciprocal, the signed numerator of the undoubled factorial-scaled moment, the doubled moment, the denominator parameter and both equalities for all natural indices. The matched manuscript clauses cover the unique formal inverse, the coefficient definitions, the triangle and weights, both equalities and the reduced pair. The reduced-pair projections are explicit obligations of the fixed formalization of the same coefficients, and the pinned formal result covers them. The separately worded denominator observation in the comments concerns the undoubled coefficient at odd indices and has its own source coordinate.",
+  "source_digest": "ef2e3428ca3e803e9a8c3293df47a94003173cb70bc4b9a505c9e6232acd8b30",
+  "target_id": "proposition"
+}

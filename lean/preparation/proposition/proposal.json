@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that there is a unique series $L\\in\\mathbb Q[[x]]$ with $(1+\\exp(-x))L=1$.",
+      "id": "logistic-series",
+      "lean_fragment": "  (∃! L : PowerSeries ℚ, schulteIsLogisticSeries L) ∧\n  ∀ L : PowerSeries ℚ, schulteIsLogisticSeries L →\n    ∀ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nr_n=n![x^n](2L),\\qquad a_n=\\operatorname{num}\\bigl(n![x^n]L\\bigr),\\qquad q_n=2^{v_2(n+1)}.\n$$",
+      "id": "coefficient-normalization",
+      "lean_fragment": "let r : ℚ := (Nat.factorial n : ℚ) * PowerSeries.coeff n (2 * L)\n      let a : ℤ := ((Nat.factorial n : ℚ) * PowerSeries.coeff n L).num\n      let q : ℕ := 2 ^ padicValNat 2 (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d_0=1$ and $d_k=\\prod_{j=1}^{k}(2j-1)$ for $k\\ge 1$.",
+      "id": "odd-double-factorial",
+      "lean_fragment": "match k with | 0 => 1 | j + 1 => Nat.doubleFactorial (2 * j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The type B Stirling numbers of the second kind satisfy $T(0,0)=1$, $T(0,k)=0$ for $k>0$, and\n$$\nT(n+1,k)=T(n,k-1)+(2k+1)T(n,k)\\qquad(n,k\\ge 0),\n$$\nwith $T(n,-1)=0$. Entries with $k>n$ vanish.",
+      "id": "type-b-triangle",
+      "lean_fragment": "def schulteTypeBStirling : ℕ → ℕ → ℕ\n  | 0, 0 => 1\n  | 0, k + 1 => 0\n  | n + 1, 0 => schulteTypeBStirling n 0\n  | n + 1, k + 1 =>\n      schulteTypeBStirling n k + (2 * (k + 1) + 1) * schulteTypeBStirling n (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{k=0}^{n}\\frac{(-1)^k d_k\\,T(n,k)}{k+1}=r_n=\\frac{a_n}{q_n}.\n$$",
+      "id": "weighted-row-sum",
+      "lean_fragment": "schulteWeightedSum n = (r : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sum_{k=0}^{n}\\frac{(-1)^k d_k\\,T(n,k)}{k+1}=r_n=\\frac{a_n}{q_n}.\n$$",
+      "id": "rational-quotient",
+      "lean_fragment": "r = (a : ℚ) / (q : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The fixed formalization also records the reduced pair of the doubled coefficient, namely $\\operatorname{num}(r_n)=a_n$ and $\\operatorname{den}(r_n)=q_n$.",
+      "id": "reduced-pair",
+      "lean_fragment": "r.num = a ∧ r.den = q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e8250f01ddaf72880117b2aacff04a3547c634d9",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the unique rational formal series, both equalities for every natural index, and the reduced numerator and denominator of the doubled, factorial-scaled coefficient.",
+      "credit": "Werner Schulte proposed the identity in the formula field of the OEIS entry in February 2024. Wolfdieter Lang created the entry and Peter Luschny supplied its standalone definition. The fixed Trureturing declaration proves the identity and reduced pair.",
+      "motivation": "An alternating weighted row sum of the type B Stirling triangle computes a coefficient of the doubled logistic series. The conjecture also specifies the power of two in the rational normalization.",
+      "statement": "Show that there is a unique series $L\\in\\mathbb Q[[x]]$ with $(1+\\exp(-x))L=1$. For this series and each integer $n\\ge 0$, put\n$$\nr_n=n![x^n](2L),\\qquad a_n=\\operatorname{num}\\bigl(n![x^n]L\\bigr),\\qquad q_n=2^{v_2(n+1)}.\n$$\nSchulte's conjecture asks whether the following chain of equalities holds for every $n\\ge 0$.\n$$\n\\sum_{k=0}^{n}\\frac{(-1)^k d_k\\,T(n,k)}{k+1}=r_n=\\frac{a_n}{q_n}.\n$$\nThe fixed formalization also records the reduced pair of the doubled coefficient, namely $\\operatorname{num}(r_n)=a_n$ and $\\operatorname{den}(r_n)=q_n$. The finite-sum equality in the Lean target uses the canonical inclusion of $\\mathbb Q$ into $\\mathbb C$.",
+      "title": "Schulte's type B Stirling identity for logistic coefficients"
+    },
+    "zh": {
+      "contribution": "目标刻画唯一的有理形式幂级数，给出对所有自然数下标成立的有限和及商等式，并明确加倍后经阶乘缩放的系数的既约分子和分母。",
+      "credit": "Werner Schulte 于二〇二四年二月在 OEIS 条目的公式栏提出猜想。Wolfdieter Lang 创建条目，Peter Luschny 提供其独立定义。Trureturing 的固定声明证明恒等式及既约分子和分母的结论。",
+      "motivation": "第二类 B 型斯特林三角形的一行经交替加权后给出加倍逻辑斯蒂级数的系数。猜想还指定有理数归一化所对应的二的幂。",
+      "statement": "证明存在唯一的形式幂级数 $L\\in\\mathbb Q[[x]]$ 满足 $(1+\\exp(-x))L=1$。对该级数及每个整数 $n\\ge 0$，记\n$$\nr_n=n![x^n](2L),\\qquad a_n=\\operatorname{num}\\bigl(n![x^n]L\\bigr),\\qquad q_n=2^{v_2(n+1)}.\n$$\nSchulte 猜想下列等式对每个 $n\\ge 0$ 成立。\n$$\n\\sum_{k=0}^{n}\\frac{(-1)^k d_k\\,T(n,k)}{k+1}=r_n=\\frac{a_n}{q_n}.\n$$\n固定的形式化还明确给出加倍后系数的既约分子和分母，即 $\\operatorname{num}(r_n)=a_n$ 且 $\\operatorname{den}(r_n)=q_n$。Lean 目标中的有限和等式使用从 $\\mathbb Q$ 到 $\\mathbb C$ 的自然嵌入。",
+      "title": "Schulte 关于逻辑斯蒂系数的 B 型斯特林恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-083853-C8D6-SchulteTypeBStirlingLogisticIdentity",
+  "review_scope": {
+    "boundary_cases": "The sum includes the zero column and the diagonal. The reduced zero coefficient has denominator one. The pinned declaration handles index zero, positive even indices and odd indices.",
+    "correspondence": {
+      "conclusion": "The finite weighted sum equals the doubled logistic coefficient, which equals the prescribed quotient. The two reduced-pair equalities are explicit.",
+      "correspondence": "The finite sum uses the canonical rational inclusion into the complex numbers. The quotient equality and the reduced pair are rational obligations.",
+      "definitions": "The formal reciprocal, factorial scaling, second-kind type B triangle, odd double factorial weights and highest power of two have corresponding frozen definitions.",
+      "hypotheses": "The coefficient identities apply to a rational formal series satisfying the inverse equation, at every natural index. The target also requires that this series exist uniquely.",
+      "reviewer": "site-review-rVA5bC52DkEYwr4E7GKQO0dvT724zjpG4bWMMde9ZL8",
+      "scope": "The original problem is the dated OEIS conjecture. The formal inverse and reduced-pair equalities make the fixed formal scope explicit. The fixed proof covers every such obligation.",
+      "source_statement": "The final conjecture in the OEIS formula field gives both equalities at all nonnegative indices. The sequence name supplies the numerator convention."
+    },
+    "dependencies": "The original source points to the Stirling triangle, the odd double factorial and the highest-power sequence. The target defines the triangle by recurrence, and the fixed upstream proof uses the corresponding Newton coefficients.",
+    "domains": "The row and column indices are natural numbers. The series and extracted coefficients are rational, and the finite sum is compared in the complex numbers.",
+    "nonvacuity": "The inverse factor has constant coefficient two and is invertible over the rationals. Each summand denominator and prescribed power of two is positive.",
+    "preparer": "site-publication-e8250f01ddaf72880117b2aacff04a3547c634d9",
+    "reviewer": "site-review-rVA5bC52DkEYwr4E7GKQO0dvT724zjpG4bWMMde9ZL8",
+    "source_sha256": "ef2e3428ca3e803e9a8c3293df47a94003173cb70bc4b9a505c9e6232acd8b30",
+    "target_digest": "1cb569cc9060534f2a1657e95e51fd37cbae6ef0d757c474489193e6a817e767"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Werner Schulte"
+    ],
+    "locator": "OEIS A198631, FORMULA field, the conjecture dated February 16, 2024, together with the sequence name.",
+    "path": "README.md",
+    "prior_credit": "Wolfdieter Lang created the sequence entry and gave an ordinary Stirling number formula. Peter Luschny supplied the standalone definition in the sequence name. Werner Schulte proposed the type B sum and its rational normalization. Trureturing gives a formal proof of both equalities and the reduced numerator and denominator of the doubled coefficient.",
+    "revision": "e8250f01ddaf72880117b2aacff04a3547c634d9",
+    "sha256": "ef2e3428ca3e803e9a8c3293df47a94003173cb70bc4b9a505c9e6232acd8b30"
+  },
+  "source_digest": "ef2e3428ca3e803e9a8c3293df47a94003173cb70bc4b9a505c9e6232acd8b30",
+  "sources": {
+    "README.md": {
+      "sha256": "ef2e3428ca3e803e9a8c3293df47a94003173cb70bc4b9a505c9e6232acd8b30"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef schulteTypeBStirling : ℕ → ℕ → ℕ\n  | 0, 0 => 1\n  | 0, k + 1 => 0\n  | n + 1, 0 => schulteTypeBStirling n 0\n  | n + 1, k + 1 =>\n      schulteTypeBStirling n k + (2 * (k + 1) + 1) * schulteTypeBStirling n (k + 1)\n\ndef schulteIsLogisticSeries (L : PowerSeries ℚ) : Prop :=\n  (1 + PowerSeries.rescale (-1 : ℚ) (PowerSeries.exp ℚ)) * L = 1\n\nnoncomputable def schulteWeightedSum (n : ℕ) : ℂ :=\n  ∑ k ∈ Finset.range (n + 1),\n    (((match k with | 0 => 1 | j + 1 => Nat.doubleFactorial (2 * j + 1)) : ℕ) : ℂ) *\n      (schulteTypeBStirling n k : ℂ) * (-1 : ℂ) ^ k / (k + 1 : ℂ)\n\ndef wishpool_target_prop : Prop :=\n  (∃! L : PowerSeries ℚ, schulteIsLogisticSeries L) ∧\n  ∀ L : PowerSeries ℚ, schulteIsLogisticSeries L →\n    ∀ n : ℕ,\n      let r : ℚ := (Nat.factorial n : ℚ) * PowerSeries.coeff n (2 * L)\n      let a : ℤ := ((Nat.factorial n : ℚ) * PowerSeries.coeff n L).num\n      let q : ℕ := 2 ^ padicValNat 2 (n + 1)\n      schulteWeightedSum n = (r : ℂ) ∧\n      r = (a : ℚ) / (q : ℚ) ∧\n      r.num = a ∧ r.den = q\n",
+    "state": "preparing",
+    "target_digest": "1cb569cc9060534f2a1657e95e51fd37cbae6ef0d757c474489193e6a817e767"
+  },
+  "target_id": "proposition"
+}
