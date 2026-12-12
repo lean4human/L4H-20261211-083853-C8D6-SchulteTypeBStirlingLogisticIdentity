@@ -26,6 +26,13 @@ private theorem schulte_upstream_stirling (n k : ℕ) :
             _ = _ := by
               norm_num [ih, schulteTypeBStirling, Nat.cast_add, Nat.cast_mul]
 
+private theorem schulte_weighted_sum_eq (n : ℕ) :
+    schulteWeightedSum n = SchulteTypeBStirlingLogistic.weightedSum n := by
+  unfold schulteWeightedSum SchulteTypeBStirlingLogistic.weightedSum
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [schulte_upstream_stirling n k]
+
 theorem wishpool_solution : wishpool_target_prop := by
   have h := SchulteTypeBStirlingLogistic.result
   unfold SchulteTypeBStirlingLogistic.claim at h
@@ -34,6 +41,8 @@ theorem wishpool_solution : wishpool_target_prop := by
   constructor
   · simpa only [schulteIsLogisticSeries, SchulteTypeBStirlingLogistic.IsSourceSeries] using hUnique
   · intro L hL n
-    simpa only [schulteWeightedSum, SchulteTypeBStirlingLogistic.weightedSum,
-      schulte_upstream_stirling, SchulteTypeBStirlingLogistic.sourceDenominator]
-      using hCoefficients L (show SchulteTypeBStirlingLogistic.IsSourceSeries L from hL) n
+    change SchulteTypeBStirlingLogistic.IsSourceSeries L at hL
+    obtain ⟨hSum, hNormalization⟩ := hCoefficients L hL n
+    refine ⟨(schulte_weighted_sum_eq n).trans hSum, ?_⟩
+    unfold SchulteTypeBStirlingLogistic.sourceDenominator at hNormalization
+    exact hNormalization
